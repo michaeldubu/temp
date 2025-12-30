@@ -1,0 +1,44 @@
+  ⎿ ============================================================
+    SAM TEST SUITE
+    ============================================================
+    ============================================================
+    TEST 1: Import Check
+    ============================================================
+    ✓ sam.py imported successfully
+
+    ============================================================
+    TEST 2: Basic Initialization
+    ============================================================
+    Using device: cuda
+    GPU: NVIDIA TITAN X (Pascal)
+    VRAM: 12.0 GB
+    Config created: 512d, 8 layers
+    ✗ Initialization failed: embed_dim must be divisible by num_heads
+
+    ============================================================
+    TEST SUMMARY
+    ============================================================
+    ✓ PASS: Import Check
+    ✗ FAIL: Initialization
+
+    Total: 1/2 tests passed
+
+   ⚠️  Some tests failed. Check errors above.
+    Traceback (most recent call last):
+      File "C:\Users\saaam\Documents\GitHub\WEM\OG_Sam\test_sam.py", line 60, in test_basic_initialization
+        model = SAM(config)
+                ^^^^^^^^^^^
+      File "C:\Users\saaam\Documents\GitHub\WEM\OG_Sam\sam.py", line 3816, in __init__
+        self.char_encoder = CharacterEncoder(
+                            ^^^^^^^^^^^^^^^^^
+      File "C:\Users\saaam\Documents\GitHub\WEM\OG_Sam\sam.py", line 2392, in __init__
+        encoder_layer = nn.TransformerEncoderLayer(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\saaam\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages
+    \torch\nn\modules\transformer.py", line 728, in __init__
+        self.self_attn = MultiheadAttention(
+                         ^^^^^^^^^^^^^^^^^^^
+      File "C:\Users\saaam\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages
+    \torch\nn\modules\activation.py", line 1076, in __init__
+        self.head_dim * num_heads == self.embed_dim
+    AssertionError: embed_dim must be divisible by num_heads
